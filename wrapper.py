@@ -1,7 +1,7 @@
+from aocd import get_data, submit as aocd_submit
+import subprocess
 import os
 os.chdir(os.path.dirname(__file__))
-import subprocess
-from aocd import get_data, submit as aocd_submit
 
 token = ''
 with open('.session.txt') as f:
@@ -60,7 +60,7 @@ def submit(year, day):
     aocd_submit(out[1], part="b", year=year, day=day, session=token)
 
 
-y, d = 2025, 12
+y, d = 2026, 1
 
 fetch(y, d)
 submit(y, d)
