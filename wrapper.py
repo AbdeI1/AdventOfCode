@@ -60,7 +60,7 @@ def submit(year, day):
     aocd_submit(out[1], part="b", year=year, day=day, session=token)
 
 
-y, d = 2026, 1
+y, d = 2026, 2
 
 fetch(y, d)
 submit(y, d)
