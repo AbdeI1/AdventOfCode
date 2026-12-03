@@ -12,9 +12,12 @@ def part1():
   m, n = len(r), len(r[0])
   A = 0
   T = {(i, j) for i, j in product(range(m), range(n)) if r[i][j] == '#'}
-  for i, j in T:
-    for s in range(1, min(m - i, n - j)):
-      if T.issuperset({(i, j + s), (i + s, j), (i + s, j + s)}):
+  for t1 in T:
+    for t2 in T:
+      if t2[0] - t1[0] != t2[1] - t1[1] or t2[0] <= t1[0]:
+        continue
+      s = t2[0] - t1[0]
+      if T.issuperset({(t1[0], t1[1] + s), (t1[0] + s, t1[1])}):
         A += 1
   print(A)
 
