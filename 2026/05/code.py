@@ -41,15 +41,15 @@ def part1():
 def part2():
   r = list(map(lambda s: s[1:-1], reader()[0].split()))
 
-  S = set()
+  S = {0}
   Q = deque([0])
 
   while Q:
     x = Q.pop()
-    S.add(x)
     for b in r:
       y = op(b)(x)
       if y not in S and y < 10 ** 4:
+        S.add(y)
         Q.append(y)
 
   print(sum(S))
