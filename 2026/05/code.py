@@ -1,5 +1,8 @@
+import sys
 import os
 os.chdir(os.path.dirname(__file__))
+
+sys.setrecursionlimit(5000)
 
 
 def reader():
@@ -7,11 +10,63 @@ def reader():
 
 
 def part1():
-  pass
+  r = list(map(lambda s: s[1:-1], reader()[0].split()))
+
+  def op(s: str):
+    if s == 'oct':
+      return (lambda x: int(f"{x:o}"))
+    elif s == 'bksp':
+      return (lambda x: x // 10)
+    elif '->' in s:
+      return (lambda x: int(f"{x}".replace(s[0], s[-1])))
+    elif s.startswith('*'):
+      return (lambda x: x * int(s[-1]))
+    elif s.startswith('/'):
+      return (lambda x: x // int(s[-1]))
+    else:
+      return (lambda x: x * 10 + int(s[-1]))
+
+  S = set()
+
+  def f(s, n):
+    S.add(s)
+    if n <= 0:
+      return
+    for b in r:
+      f(op(b)(s), n - 1)
+
+  f(0, 3)
+  print(sum(S))
 
 
 def part2():
-  pass
+  r = list(map(lambda s: s[1:-1], reader()[0].split()))
+
+  def op(s: str):
+    if s == 'oct':
+      return (lambda x: int(f"{x:o}"))
+    elif s == 'bksp':
+      return (lambda x: x // 10)
+    elif '->' in s:
+      return (lambda x: int(f"{x}".replace(s[0], s[-1])))
+    elif s.startswith('*'):
+      return (lambda x: x * int(s[-1]))
+    elif s.startswith('/'):
+      return (lambda x: x // int(s[-1]))
+    else:
+      return (lambda x: x * 10 + int(s[-1]))
+
+  S = set()
+
+  def f(s):
+    if s in S or len(f"{s}") > 4:
+      return
+    S.add(s)
+    for b in r:
+      f(op(b)(s))
+
+  f(0)
+  print(sum(S))
 
 
 part1()
