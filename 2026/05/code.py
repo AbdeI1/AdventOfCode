@@ -7,22 +7,23 @@ def reader():
   return open(f"input.txt", 'r').read().splitlines()
 
 
+def op(s: str):
+  if s == 'oct':
+    return (lambda x: int(f"{x:o}"))
+  elif s == 'bksp':
+    return (lambda x: x // 10)
+  elif '->' in s:
+    return (lambda x: int(f"{x}".replace(s[0], s[-1])))
+  elif s.startswith('*'):
+    return (lambda x: x * int(s[-1]))
+  elif s.startswith('/'):
+    return (lambda x: x // int(s[-1]))
+  else:
+    return (lambda x: x * 10 + int(s[-1]))
+
+
 def part1():
   r = list(map(lambda s: s[1:-1], reader()[0].split()))
-
-  def op(s: str):
-    if s == 'oct':
-      return (lambda x: int(f"{x:o}"))
-    elif s == 'bksp':
-      return (lambda x: x // 10)
-    elif '->' in s:
-      return (lambda x: int(f"{x}".replace(s[0], s[-1])))
-    elif s.startswith('*'):
-      return (lambda x: x * int(s[-1]))
-    elif s.startswith('/'):
-      return (lambda x: x // int(s[-1]))
-    else:
-      return (lambda x: x * 10 + int(s[-1]))
 
   S = set()
 
@@ -39,20 +40,6 @@ def part1():
 
 def part2():
   r = list(map(lambda s: s[1:-1], reader()[0].split()))
-
-  def op(s: str):
-    if s == 'oct':
-      return (lambda x: int(f"{x:o}"))
-    elif s == 'bksp':
-      return (lambda x: x // 10)
-    elif '->' in s:
-      return (lambda x: int(f"{x}".replace(s[0], s[-1])))
-    elif s.startswith('*'):
-      return (lambda x: x * int(s[-1]))
-    elif s.startswith('/'):
-      return (lambda x: x // int(s[-1]))
-    else:
-      return (lambda x: x * 10 + int(s[-1]))
 
   S = set()
   Q = deque([0])
