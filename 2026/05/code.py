@@ -1,8 +1,6 @@
-import sys
 import os
+from collections import deque
 os.chdir(os.path.dirname(__file__))
-
-sys.setrecursionlimit(5000)
 
 
 def reader():
@@ -57,15 +55,16 @@ def part2():
       return (lambda x: x * 10 + int(s[-1]))
 
   S = set()
+  Q = deque([0])
 
-  def f(s):
-    if s in S or len(f"{s}") > 4:
-      return
-    S.add(s)
+  while Q:
+    x = Q.pop()
+    S.add(x)
     for b in r:
-      f(op(b)(s))
+      y = op(b)(x)
+      if y not in S and y < 10 ** 4:
+        Q.append(y)
 
-  f(0)
   print(sum(S))
 
 
