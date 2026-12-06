@@ -121,14 +121,19 @@ def part2():
       M[m][n] = list(nn)[0]
       CC[M[m][n]] = (m, n)
 
-  cc1 = (47, 30)
-  cc2 = (29, 59)
-  cc3 = (56, 35)
-  print(CC[1], CC[2], CC[3])
-  print(cc1, cc2, cc3)
-  print(CC[2026])
+  rc1 = (47, 30)
+  rc2 = (29, 59)
+  rc3 = (56, 35)
 
-  # do work by hand
+  oc = np.matrix(
+    list(map(lambda p: (p[0], p[1], 1), [CC[1], CC[2], CC[3]]))).T
+  rc = np.matrix(
+    list(map(lambda p: (p[0], p[1], 1), [rc1, rc2, rc3]))).T
+
+  T = np.round(rc @ np.linalg.inv(oc)).astype(int)
+  p = T @ np.matrix([CC[2026][0], CC[2026][1], 1]).T
+
+  print(f"{p.item(0)},{p.item(1)}")
 
 
 part1()
