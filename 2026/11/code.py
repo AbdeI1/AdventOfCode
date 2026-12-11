@@ -7,19 +7,10 @@ def reader():
 
 
 def part1():
-  r = reader()
-  acc = 412
-  for l in r:
-    s = l.split()
-    b = True
-    if len(s) > 5:
-      b = (acc < int(s[-1])) if s[-2] == '<' else (acc > int(s[-1]))
-    if b:
-      if s[3] == '+':
-        acc += int(s[4])
-      elif s[3] == '-':
-        acc = int(s[2]) - acc
-  print(acc)
+  r = '\n'.join([l + " else acc" if "if" in l else l for l in reader()])
+  s = {"acc": 2026}
+  exec(r, s)
+  print(s["acc"])
 
 
 def part2():
