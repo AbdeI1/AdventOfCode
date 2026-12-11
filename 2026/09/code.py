@@ -214,6 +214,15 @@ def part2():
 
   prob.solve(PULP_CBC_CMD(msg=0))
 
+  bb = list(map(lambda l: list(filter(lambda c: c in {'.', '#', 'L', '7', 'F', 'J', '|', '-'}, l)),
+            open(f"output.txt", 'r').read().splitlines()))
+
+  for i in range(len(bb)):
+    for j in range(len(bb[i])):
+      if '[' in bb[i][j]:
+        print(bb[i][j])
+        bb[i][j] = bb[i][j][5]
+
   B = [[r[i][j] for j in range(len(r[i]))] for i in range(len(r))]
   for i in range(len(r)):
     for j in range(len(r[i])):
@@ -343,12 +352,14 @@ def part2():
   #       print()
   #       S += 1
 
-  with open('output.txt', 'w') as f:
-    for l in B:
-      f.write(''.join(l) + '\n')
+  # with open('output.txt', 'w') as f:
+  #   for l in B:
+  #     f.write(''.join(l) + '\n')
 
   L = [[0 for j in range(len(r[i]))] for i in range(len(r))]
   P = [[(i, j) for j in range(len(r[i]))] for i in range(len(r))]
+
+  B = [[bb[i][j] for j in range(len(bb[i]))] for i in range(len(bb))]
 
   l = 1
   for i in range(len(r)):
@@ -373,39 +384,39 @@ def part2():
 
   print(C)
 
-  for i in range(len(B)):
-    for j in range(len(B[i])):
-      if L[i][j] == 0:
-        B[i][j] = f'\033[30m{B[i][j]}\033[0m'
-      elif r[i][j] != '.' and L[i][j] != 1:
-        B[i][j] = f'\033[31m{B[i][j]}\033[0m'
-      elif r[i][j] != '.':
-        B[i][j] = f'\033[32m{B[i][j]}\033[0m'
-      elif L[i][j] != 1:
-        B[i][j] = f'\033[33m{B[i][j]}\033[0m'
+  # for i in range(len(B)):
+  #   for j in range(len(B[i])):
+  #     if L[i][j] == 0:
+  #       B[i][j] = f'\033[30m{B[i][j]}\033[0m'
+  #     elif r[i][j] != '.' and L[i][j] != 1:
+  #       B[i][j] = f'\033[31m{B[i][j]}\033[0m'
+  #     elif r[i][j] != '.':
+  #       B[i][j] = f'\033[32m{B[i][j]}\033[0m'
+  #     elif L[i][j] != 1:
+  #       B[i][j] = f'\033[33m{B[i][j]}\033[0m'
 
   for l in B:
     print(''.join(l))
-  with open('output.txt', 'w') as f:
-    for l in B:
-      f.write(''.join(l) + '\n')
+  # with open('output.txt', 'w') as f:
+  #   for l in B:
+  #     f.write(''.join(l) + '\n')
 
-  # A = 0
-  # V = {
-  #   '.': 0,
-  #   '#': 0,
-  #   '|': 2,
-  #   '-': 3,
-  #   'F': 5,
-  #   '7': 7,
-  #   'L': 11,
-  #   'J': 13
-  # }
+  A = 0
+  V = {
+    '.': 0,
+    '#': 0,
+    '|': 2,
+    '-': 3,
+    'F': 5,
+    '7': 7,
+    'L': 11,
+    'J': 13
+  }
 
-  # for i in range(len(r)):
-  #   for j in range(len(r)):
-  #     A += V[B[i][j]] * (1 + i + j * 1000)
-  # print(A)
+  for i in range(len(r)):
+    for j in range(len(r)):
+      A += V[B[i][j]] * (1 + i + j * 1000)
+  print(A)
 
   # 8845845126 too high
   # 8801281494
