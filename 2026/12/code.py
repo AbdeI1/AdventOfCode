@@ -13,8 +13,6 @@ def part1():
   R = {s[0][6]: (s[1].splitlines(), s[2].splitlines()) for s in map(lambda s: s.split(
     '\n\n'), '\n'.join(reader()).split('\n\n\n'))}
 
-  S = {'\n'.join(R[r][1]) for r in R}
-
   @cache
   def solve(r, s, l=0):
     M = R[r][1] if l == 0 else R[r][0]
@@ -37,19 +35,19 @@ def part1():
       if len(ret) == len(ep):
         return ret
       if l > 0:
-        for nc, rd in solve(M[pi][pj], ss, l - 1).items():
-          if (pi, pj, nc) not in V:
-            heappush(Q, (d + rd, d + rd, (pi, pj, nc)))
-        di, dj, c = {'L': (0, -1, 'R'), 'T': (-1, 0, 'B'),
-                     'R': (0, 1, 'L'), 'B': (1, 0, 'T')}[ss]
+        for rs, rd in solve(M[pi][pj], ss, l - 1).items():
+          if (pi, pj, rs) not in V:
+            heappush(Q, (d + rd, d + rd, (pi, pj, rs)))
+        di, dj, ns = {'L': (0, -1, 'R'), 'T': (-1, 0, 'B'),
+                      'R': (0, 1, 'L'), 'B': (1, 0, 'T')}[ss]
         npi, npj = pi + di, pj + dj
-        if npi in range(m) and npj in range(n) and M[npi][npj] != '#' and (npi, npj, c) not in V:
-          heappush(Q, (d + 1, d + 1, (npi, npj, c)))
+        if npi in range(m) and npj in range(n) and M[npi][npj] != '#' and (npi, npj, ns) not in V:
+          heappush(Q, (d + 1, d + 1, (npi, npj, ns)))
       else:
-        for di, dj, c in {(0, -1, 'L'), (-1, 0, 'T'), (0, 1, 'R'), (1, 0, 'B')}:
+        for di, dj, ns in {(0, -1, 'L'), (-1, 0, 'T'), (0, 1, 'R'), (1, 0, 'B')}:
           npi, npj = pi + di, pj + dj
-          if npi in range(m) and npj in range(n) and M[npi][npj] != '#' and (npi, npj, c) not in V:
-            heappush(Q, (d + 1, d + 1, (npi, npj, c)))
+          if npi in range(m) and npj in range(n) and M[npi][npj] != '#' and (npi, npj, ns) not in V:
+            heappush(Q, (d + 1, d + 1, (npi, npj, ns)))
     return ret
 
   print(solve("T", 'L', 9)['R'])
