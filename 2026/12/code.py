@@ -1,6 +1,5 @@
 from functools import cache
-from heapq import heappop, heappush, heapify
-from collections import deque
+from heapq import heappop, heappush
 import os
 os.chdir(os.path.dirname(__file__))
 
@@ -21,11 +20,11 @@ def part1():
          'R': (m // 2, n - 1, 'R'), 'B': (m - 1, n // 2, 'B')}
     sp = {E[s]}
     ep = set(E.values()) - sp
-    Q = [(0, 0, p) for p in sp]
+    Q = [(0, p) for p in sp]
     V = {}
     ret = {}
     while Q:
-      _, d, (pi, pj, ss) = heappop(Q)
+      d, (pi, pj, ss) = heappop(Q)
       if (pi, pj, ss) in V:
         continue
       else:
@@ -37,17 +36,17 @@ def part1():
       if l > 0:
         for rs, rd in solve(M[pi][pj], ss, l - 1).items():
           if (pi, pj, rs) not in V:
-            heappush(Q, (d + rd, d + rd, (pi, pj, rs)))
+            heappush(Q, (d + rd, (pi, pj, rs)))
         di, dj, ns = {'L': (0, -1, 'R'), 'T': (-1, 0, 'B'),
                       'R': (0, 1, 'L'), 'B': (1, 0, 'T')}[ss]
         npi, npj = pi + di, pj + dj
         if npi in range(m) and npj in range(n) and M[npi][npj] != '#' and (npi, npj, ns) not in V:
-          heappush(Q, (d + 1, d + 1, (npi, npj, ns)))
+          heappush(Q, (d + 1, (npi, npj, ns)))
       else:
         for di, dj, ns in {(0, -1, 'L'), (-1, 0, 'T'), (0, 1, 'R'), (1, 0, 'B')}:
           npi, npj = pi + di, pj + dj
           if npi in range(m) and npj in range(n) and M[npi][npj] != '#' and (npi, npj, ns) not in V:
-            heappush(Q, (d + 1, d + 1, (npi, npj, ns)))
+            heappush(Q, (d + 1, (npi, npj, ns)))
     return ret
 
   print(solve("T", 'L', 9)['R'])
