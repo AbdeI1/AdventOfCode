@@ -55,7 +55,7 @@ def part1():
           elif i + di not in range(m) or j + dj not in range(n) or r[i + di][j + dj] == '#' or (r[i + di][j + dj] != '.' and r[i + di][j + dj] not in R[(-di, -dj)]):
             p -= R[(di, dj)]
         if len(p) == 1:
-          r[i][j] = list(p)[0]
+          (r[i][j],) = p
           S.append((i, j))
 
   print(sum(V[r[i][j]] * (1 + i + j * 1000)
@@ -74,9 +74,8 @@ def part2():
     if d in E[i][j]:
       E[i][j][d] = find(*E[i][j][d])
       return E[i][j][d]
-    for di, dj in P[r[i][j]]:
-      if (di, dj) != (-d[0], -d[1]):
-        E[i][j][d] = find(i + di, j + dj, (di, dj))
+    ((di, dj),) = P[r[i][j]] - {(-d[0], -d[1])}
+    E[i][j][d] = find(i + di, j + dj, (di, dj))
     return E[i][j][d]
 
   S = deque([])
@@ -99,7 +98,7 @@ def part2():
     p.difference_update(*[R[(pi - i, pj - j)]
                           for pi, pj in x if (pi - i, pj - j) in R])
     if len(p) == 1:
-      r[i][j] = list(p)[0]
+      (r[i][j],) = p
     else:
       S.append((i, j))
 
