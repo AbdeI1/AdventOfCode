@@ -1,6 +1,6 @@
 from collections import deque
 import os
-from collections import defaultdict
+from collections import defaultdict, Counter
 os.chdir(os.path.dirname(__file__))
 
 
@@ -68,12 +68,6 @@ def part2():
 
   E = [[{} for _ in range(n)] for _ in range(m)]
 
-  S = deque([])
-  for i in range(m):
-    for j in range(n):
-      if r[i][j] == '.':
-        S.append((i, j))
-
   def find(i, j, d):
     if r[i][j] in {'.', '#'}:
       return (i, j, d)
@@ -84,6 +78,12 @@ def part2():
       if (di, dj) != (-d[0], -d[1]):
         E[i][j][d] = find(i + di, j + dj, (di, dj))
     return E[i][j][d]
+
+  S = deque([])
+  for i in range(m):
+    for j in range(n):
+      if r[i][j] == '.':
+        S.append((i, j))
 
   while S:
     i, j = S.popleft()
