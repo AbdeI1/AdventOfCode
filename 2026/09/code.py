@@ -69,7 +69,7 @@ def part2():
   E = [[{} for _ in range(n)] for _ in range(m)]
 
   def find(i, j, d):
-    if r[i][j] in {'.', '#'}:
+    if r[i][j] == '.':
       return (i, j, d)
     if d in E[i][j]:
       E[i][j][d] = find(*E[i][j][d])
