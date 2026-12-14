@@ -1,10 +1,7 @@
 from collections import deque
-from pulp import LpVariable, LpProblem, LpInteger, LpMinimize, PULP_CBC_CMD, value, LpBinary, lpSum
-import sys
 import os
 from collections import defaultdict
 os.chdir(os.path.dirname(__file__))
-sys.setrecursionlimit(5000)
 
 
 def reader():
@@ -67,6 +64,47 @@ def part1():
 
 def part2():
   r = list(map(list, reader()))
+  m, n = len(r), len(r[0])
+
+  E = [[{} for _ in range(n)] for _ in range(m)]
+
+  S = deque([])
+  for i in range(m):
+    for j in range(n):
+      if r[i][j] == '.':
+        S.append((i, j))
+
+  def find(i, j, d):
+    if r[i][j] in {'.', '#'}:
+      return (i, j, d)
+    if d in E[i][j]:
+      E[i][j][d] = find(*E[i][j][d])
+      return E[i][j][d]
+    for di, dj in P[r[i][j]]:
+      if (di, dj) != (-d[0], -d[1]):
+        E[i][j][d] = find(i + di, j + dj, (di, dj))
+    return E[i][j][d]
+
+  while S:
+    i, j = S.popleft()
+    p = set(P.keys())
+    x = set()
+    for di, dj in R:
+      if i + di in range(m) and j + dj in range(n) and r[i + di][j + dj] in R[(-di, -dj)]:
+        p &= R[(di, dj)]
+        if len(S) > 2:
+          x.add(tuple(find(i + di, j + dj, (di, dj))[:-1]))
+      elif i + di not in range(m) or j + dj not in range(n) or r[i + di][j + dj] == '#' or (r[i + di][j + dj] != '.' and r[i + di][j + dj] not in R[(-di, -dj)]):
+        p -= R[(di, dj)]
+    p.difference_update(*[R[(pi - i, pj - j)]
+                          for pi, pj in x if (pi - i, pj - j) in R])
+    if len(p) == 1:
+      r[i][j] = list(p)[0]
+    else:
+      S.append((i, j))
+
+  print(sum(V[r[i][j]] * (1 + i + j * 1000)
+        for i in range(m) for j in range(n)))
 
 
 part1()
