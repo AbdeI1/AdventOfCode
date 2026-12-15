@@ -86,7 +86,9 @@ def run_all(years=None, days=None, o=True):
     years = range(min(years), max(years) + 1)
   if not isinstance(years, Iterable):
     years = [years]
+  o_days = days
   for y in years:
+    days = o_days
     if days is None:
       days = [int(s) for s in os.listdir(f"./{yname(y)}") if s.isdigit()]
       days = range(min(days), max(days) + 1)
@@ -101,4 +103,4 @@ def run_all(years=None, days=None, o=True):
 
 y, d = 2026, 12
 
-run_all(2015)
+run_all(2026)

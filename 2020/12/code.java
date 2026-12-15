@@ -140,6 +140,7 @@ class Day12 {
   public static void main(String args[]) {
     File inputText = new File("input.txt");
     input = reader(inputText, 788);
+    part1();
     part2();
   }
 
